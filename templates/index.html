@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Support Sentiment Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f7f7f9;
+            color: #222;
+        }
+        h1 {
+            font-size: 1.6em;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 12px;
+            padding: 10px 22px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .result {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid #e2e2e2;
+        }
+        .result h2 {
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+        .confidence {
+            color: #555;
+            margin-bottom: 12px;
+        }
+        img {
+            max-width: 300px;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Customer Support Sentiment Analyzer</h1>
+    <p>Paste a customer message or conversation below to classify its sentiment
+       as Positive, Neutral, or Negative.</p>
+
+    <form action="/predict" method="post">
+        <textarea name="conversation" placeholder="Type or paste the conversation here...">{{ conversation or '' }}</textarea>
+        <br>
+        <button type="submit">Analyze Sentiment</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        <h2>{{ prediction_text }}</h2>
+        <p class="confidence">{{ confidence_text }}</p>
+        {% if chart_path %}
+        <img src="/{{ chart_path }}" alt="Sentiment confidence chart">
+        {% endif %}
+    </div>
+    {% endif %}
+</body>
+</html>
